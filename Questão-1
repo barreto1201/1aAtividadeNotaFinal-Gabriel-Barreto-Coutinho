@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title> Perfil Pessoal - Gabriel Barreto Coutinho </title>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+        <style>
+            body {
+                background: linear-gradient(135deg, #d0e6ff, #b0d0ff);
+                font-family: 'Roboto', sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 0;
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            .caixa_geral {
+                display: grid;
+                grid-template-columns: 2fr 1fr;
+                gap: 20px;
+                width: 100%;
+                max-width: 900px;
+            }
+
+            .minhafoto {
+                border: 3px solid #004aad;
+                object-fit: cover;
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                margin-bottom: 15px;
+            }
+
+            .bloco {
+                background-color: white;
+                text-align: center;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+                transition: transform 0.3s, box-shadow 0.3s;
+                border-radius: 15px;
+                padding: 25px 30px;
+            }
+
+            .bloco:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            }
+
+            h1 {
+                color: #004aad;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+
+            h2 {
+                color: #0066ff;
+                margin-bottom: 10px;
+            }
+
+            p {
+                color: #333;
+                font-size: 15px;
+                line-height: 1.6;
+                margin: 5px 0;
+            }
+
+            .matricula {
+                color: #004aad;
+                font-weight: bold;
+                margin-top: 10px;
+            }
+
+            .botao {
+                background-color: #004aad;
+                color: white;
+                display: inline-block;
+                text-decoration: none;
+                transition: background-color 0.3s;
+                margin: 5px 5px;
+                border-radius: 8px;
+                font-weight: 500;
+                font-size: 14px;
+                padding: 8px 12px;
+            }
+
+            .botao:hover {
+                background-color: #0066ff;
+            }
+
+            .bloco_direito {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="caixa_geral">
+            <div class="bloco">
+                <img src="https://avatars.githubusercontent.com/u/205026459?v=4" alt="Foto de Gabriel Barreto Coutinho" class="minhafoto">
+            <h1> Gabriel Barreto Coutinho </h1>
+
+            <h2> Sobre Mim </h2>
+            <p> Sou estudante de Ciências da Computação, sou apaixonado por tecnologia e desenvolvimento de sistemas. Busco constantemente aprender novas habilidades e aprimorar meus conhecimentos em programação e tratamento da informação </p>
+
+            <h2> Objetivo Profissional </h2>
+            <p> Atuar na área da tecnologia, especialmente na área de dados e soluções inovadoras, contribuindo com minha capacidade de aprendizado rápido, raciocínio lógico e dedicação para entregar resultados de qualidade </p>
+
+            <h2> Competências </h2>
+            <div class="competencias">
+                <a href="#" class="botao">HTML</a>
+                <a href="#" class="botao">CSS</a>
+                <a href="#" class="botao">JavaScript</a>
+                <a href="#" class="botao">Python</a>
+                <a href="#" class="botao">SQL</a>
+                <a href="#" class="botao">C</a>
+                <a href="#" class="botao">Git/GitHub</a>
+                <a href="#" class="botao">Resolução de problemas</a>
+                <a href="#" class="botao">Trabalho em equipe</a>
+                <a href="#" class="botao">Raciocínio Lógico</a>
+            </div>          
+        </div>
+
+        <div class="bloco bloco_direito">
+            <div>
+                <h2> Informações da Faculdade </h2>
+                <p><strong>Nome:</strong> Universidade Estacio de Sá </p>
+                <p><strong>Curso:</strong> Ciências da Computação </p>
+                <p><strong>Período:</strong> 2º Período </p>
+                <p><strong>Localização:</strong> Niteroí, RJ </p>
+                <p class="matricula">Matrícula: 2025 0238 9931 </p>
+            </div>
+
+            <div class="contatos">
+                <h2> Contatos e Perfis </h2>
+                <a href="gabrielbarretocoutinho@gmail.com" class="botao">E-mail</a>
+                <a href="https://www.linkedin.com/in/gabriel-barreto12" target="_blank" class="botao">LinkedIn</a>
+                <a href="https://github.com/barreto1201" target="_blank" class="botao">GitHub</a>
+            </div>
+        </div>
+    </body>
+</html>
