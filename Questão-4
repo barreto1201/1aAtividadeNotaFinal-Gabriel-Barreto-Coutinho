@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title> Calculadora de IMC </title>
+        <style>
+            body {
+                background: linear-gradient(135deg, #d0e6ff, #b0d0ff);
+                display: flex;
+                font-family: Arial, sans-serif;
+                align-items: center;
+                justify-content: center;
+                height: 100vh;
+                margin: 0;
+            }
+
+            .caixa {
+                background-color: white;
+                text-align: center;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0);
+                width: 320px;
+                padding: 40px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                color: #004aad;
+                margin-bottom: 20px;
+            }
+
+            label {
+                color: #004aad;
+                font-weight: bold;
+                text-align: left;
+                display: block;
+                margin-top: 10px;
+            }
+
+            input {
+                box-sizing: border-box;
+                outline: none;
+                border: 2px solid #80bfff;
+                width: 100%;
+                margin-top: 5px;
+                padding: 8px;
+                border-radius: 8px;
+            }
+
+            input:focus {
+                border-color: #3399ff;
+                box-shadow: 0 0 5px #3399ff;
+            }
+
+            button {
+                background-color: #004aad;
+                color: white;
+                cursor: pointer;
+                border: none;
+                transition: background-color 0.3s;
+                width: 100%;
+                margin-top: 20px;
+                border-radius: 8px;
+                padding: 10px;
+                font-size: 16px;
+            }
+
+            button:hover {
+                background-color: #0066ff;
+            }
+
+            #resultado {
+                color: #004aad;
+                font-weight: bold;
+                margin-top: 20px;
+                font-size: 18px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="caixa">
+            <h1> Calculadora de IMC </h1>
+
+            <label for="peso">Peso (kg):</label>
+            <input type="number" id="peso" placeholder="Ex: 70">
+
+            <label for="altura">Altura (m):</label>
+            <input type="number" id="altura" step="0.01" placeholder="Ex: 1.75">
+
+            <button onclick="calcularIMC()">Calcular IMC</button>
+
+            <div id="resultado"></div>
+        </div>
+        <script>
+            function calcularIMC() {
+                const peso = parseFloat(document.getElementById('peso').value);
+                const altura = parseFloat(document.getElementById('altura').value);
+                const resultado = document.getElementById('resultado');
+
+                if (isNaN(peso) || isNaN(altura) || altura <=0) {
+                    resultado.textContent = 'Insira valores válidos';
+                    resultado.style.color = 'red';
+                    return;
+                }
+
+                const imc = peso / (altura * altura);
+                let classificacao = '';
+                let cor = '#004aad';
+
+                if (imc < 18.5) {
+                    classificacao = 'Abaixo do peso';
+                    cor = '#1e90ff'
+                } else if (imc < 24.9) {
+                    classificacao = 'Peso normal';
+                    cor = '#00b300';
+                } else if (imc < 29.9) {
+                    classificacao = 'Sobrepeso';
+                    cor = '#ff9900'
+                } else {
+                    classificacao = 'Obeso';
+                    cor = '#ff3300'
+                }
+
+                resultado.textContent = `Seu IMC é ${imc.toFixed(2)} (${classificacao})`;
+                resultado.style.color = cor;
+            }
+        </script>
+    </body>
+</html>
