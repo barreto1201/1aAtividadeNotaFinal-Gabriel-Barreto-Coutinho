@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title> Soma de Dois Números </title>
+        <style>
+            body {
+                background: linear-gradient(135deg, #d0e6ff, #b0d0ff);
+                font-family: Arial, sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 0;
+                height: 100vh;
+            }
+
+            .caixa {
+                background-color: white;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0);
+                text-align: center;
+                padding: 40px;
+                border-radius: 15px;
+                width: 330px;
+            }
+
+            h1 {
+                color: #004aad;
+                text-align: center;
+                margin-top: 20px;
+                font-size: 26px;
+            }
+
+            input {
+                outline: none;
+                text-align: center;
+                border: 2px solid #80bfff;
+                border-radius: 8px;
+                width: 100px;
+                padding: 8px;
+                margin: 5px;
+            }
+
+            input:focus {
+                border-color: #3399ff;
+                box-shadow: 0 0 5px #3399ff;
+            }
+
+            button {
+                background-color: #004aad;
+                color: white;
+                cursor: pointer;
+                border: none;
+                transition: background-color 0.3s;
+                margin-top: 15px;
+                padding: 10px;
+                width: 100%;
+                border-radius: 8px;
+                font-size: 16px;
+            }
+
+            button:hover {
+                background-color: #0066ff;
+            }
+
+            #resultado {
+                color: #004aad;
+                font-weight: bold;
+                margin-top: 20px;
+                font-size: 18px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="caixa">
+            <h1> Soma de Dois Números </h1>
+
+            <div>
+                <input type="number" id="num1" placeholder="0">
+                <span> + </span>
+                <input type="number" id="num2" placeholder="0">
+                <span> = </span>
+                <span id="resultado">?</span>
+            </div>
+
+            <button onclick="somar()">Calcular</button>
+        </div>
+        <script>
+            function somar() {
+                const n1 = parseFloat(document.getElementById('num1').value);
+                const n2 = parseFloat(document.getElementById('num2').value);
+                const resultado = document.getElementById('resultado');
+
+                if (isNaN(n1) || isNaN(n2)) {
+                    resultado.textContent = '?';
+                    alert('Digite dois números');
+                    return;
+                }
+
+                const soma = n1 + n2;
+                resultado.textContent = soma;
+            }
+        </script>
+    </body>
+</html>
